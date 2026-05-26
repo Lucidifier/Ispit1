@@ -20,5 +20,18 @@ public class Main {
         }
     }
 
-
+    private static void addProgramObrazovanja(String naziv, int csvet) {
+        try {
+            Connection conn = JdbcUtil.getConnection();
+            String sql = "{call addProgramObrazovanja(?, ?)}";
+            CallableStatement stmt = conn.prepareCall(sql);
+            stmt.setString(1, naziv);
+            stmt.setInt(2, csvet);
+            stmt.execute();
+            System.out.println("Program obrazovanja " +naziv+ " je dodan.");
+        }catch (SQLException e) {
+            System.err.println("Greška prilikom spajanja na bazu podataka:");
+            e.printStackTrace();
+        }
+    }
 }
