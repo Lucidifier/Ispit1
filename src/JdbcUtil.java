@@ -9,6 +9,7 @@ public class JdbcUtil {
     private static SQLServerDataSource createDataSource() {
         SQLServerDataSource ds = new SQLServerDataSource();
         ds.setServerName("localhost");
+        ds.setPortNumber(1433);
         ds.setDatabaseName("JavaAdv");
         ds.setUser("sa");
         ds.setPassword("SQL");
