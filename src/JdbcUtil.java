@@ -4,7 +4,7 @@ import java.sql.Connection;
 import java.sql.SQLException;
 
 public class JdbcUtil {
-    private static final SQLServerDataSource dataSource = new SQLServerDataSource();
+    private static final SQLServerDataSource dataSource = createDataSource();
 
     private static SQLServerDataSource createDataSource() {
         SQLServerDataSource ds = new SQLServerDataSource();

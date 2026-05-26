@@ -1,7 +1,7 @@
 import java.sql.*;
 
 public class Main {
-    private static void main(String...args) {
+    public static void main(String...args) {
 
     }
 
@@ -38,7 +38,7 @@ public class Main {
     public static void upisPolaznika(String ime, String prezime, String nazivPO) {
         try {
             Connection conn = JdbcUtil.getConnection();
-            String sql = "{call upisPolaznika(?, ?, ?}";
+            String sql = "{call upisPolaznika(?, ?, ?)}";
             CallableStatement stmt = conn.prepareCall(sql);
             stmt.setString(1, ime);
             stmt.setString(2, prezime);
@@ -54,7 +54,7 @@ public class Main {
     public static void prebacivanjePolaznika(String ime, String prezime, String stariPO, String noviPO) {
         try {
             Connection conn = JdbcUtil.getConnection();
-            String sql = "{call prebacivanjePolaznika(?, ?, ?, ?}";
+            String sql = "{call prebacivanjePolaznika(?, ?, ?, ?)}";
             CallableStatement stmt = conn.prepareCall(sql);
             stmt.setString(1, ime);
             stmt.setString(2, prezime);
@@ -71,7 +71,7 @@ public class Main {
     public static void ispisPolaznikaZaPO(String nazivPO) {
         try {
             Connection conn = JdbcUtil.getConnection();
-            String sql = "{call ispisPolaznikaZaPO(?}";
+            String sql = "{call ispisPolaznikaZaPO(?)}";
             CallableStatement stmt = conn.prepareCall(sql);
             stmt.setString(1, nazivPO);
             ResultSet rs = stmt.executeQuery();
