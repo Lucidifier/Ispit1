@@ -34,4 +34,20 @@ public class Main {
             e.printStackTrace();
         }
     }
+
+    public static void upisPolaznika(String ime, String prezime, String nazivPO) {
+        try {
+            Connection conn = JdbcUtil.getConnection();
+            String sql = "{call upisPolaznika(?, ?, ?}";
+            CallableStatement stmt = conn.prepareCall(sql);
+            stmt.setString(1, ime);
+            stmt.setString(2, prezime);
+            stmt.setString(3, nazivPO);
+            stmt.execute();
+            System.out.println("Polaznik " +ime+ " " +prezime+ " je dodan u preogram obrazovanja " + nazivPO);
+        }catch (SQLException e) {
+            System.err.println("Greška prilikom spajanja na bazu podataka:");
+            e.printStackTrace();
+        }
+    }
 }
