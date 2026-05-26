@@ -50,4 +50,38 @@ public class Main {
             e.printStackTrace();
         }
     }
+
+    public static void prebacivanjePolaznika(String ime, String prezime, String stariPO, String noviPO) {
+        try {
+            Connection conn = JdbcUtil.getConnection();
+            String sql = "{call prebacivanjePolaznika(?, ?, ?, ?}";
+            CallableStatement stmt = conn.prepareCall(sql);
+            stmt.setString(1, ime);
+            stmt.setString(2, prezime);
+            stmt.setString(3, stariPO);
+            stmt.setString(4, noviPO);
+            stmt.execute();
+            System.out.println("Polaznik " +ime+ " " +prezime+ " je prebacen sa programa " +stariPO+ " na program " +noviPO);
+        }catch (SQLException e) {
+            System.err.println("Greška prilikom spajanja na bazu podataka:");
+            e.printStackTrace();
+        }
+    }
+
+    public static void ispisPolaznikaZaPO(String nazivPO) {
+        try {
+            Connection conn = JdbcUtil.getConnection();
+            String sql = "{call ispisPolaznikaZaPO(?}";
+            CallableStatement stmt = conn.prepareCall(sql);
+            stmt.setString(1, nazivPO);
+            ResultSet rs = stmt.executeQuery();
+            while(rs.next()) {
+                System.out.println(rs.getString("Ime") + " " + rs.getString("Prezime") + " "
+                + rs.getString("Naziv") + " " + rs.getInt("CSVET"));
+            }
+        }catch (SQLException e) {
+            System.err.println("Greška prilikom spajanja na bazu podataka:");
+            e.printStackTrace();
+        }
+    }
 }
