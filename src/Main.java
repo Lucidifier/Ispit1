@@ -4,7 +4,16 @@ public class Main {
     public static void main(String...args) {
 
 
-        addPolaznik("Nitko", "Nitkovic");
+        //addPolaznik("Nitko", "Nitkovic");
+        //addPolaznik("Mali", "Odsusjeda");
+
+        //addProgramObrazovanja("Java", 100);
+        //addProgramObrazovanja("SQL", 10);
+
+        //upisPolaznika("Nitko", "Nikic", "Java");
+
+        ispisPolaznikaZaPO("Java");
+
     }
 
     private static void addPolaznik(String ime, String prezime) {
@@ -37,7 +46,7 @@ public class Main {
 
     public static void upisPolaznika(String ime, String prezime, String nazivPO) {
         try(Connection conn = JdbcUtil.getConnection()) {
-            String sql = "{call upisPolaznika(?, ?, ?)}";
+            String sql = "{call upisPolaznika2(?, ?, ?)}";
             CallableStatement stmt = conn.prepareCall(sql);
             stmt.setString(1, ime);
             stmt.setString(2, prezime);
@@ -52,7 +61,7 @@ public class Main {
 
     public static void prebacivanjePolaznika(String ime, String prezime, String stariPO, String noviPO) {
         try( Connection conn = JdbcUtil.getConnection()) {
-            String sql = "{call prebacivanjePolaznika(?, ?, ?, ?)}";
+            String sql = "{call prebacivanjePolaznika2(?, ?, ?, ?)}";
             CallableStatement stmt = conn.prepareCall(sql);
             stmt.setString(1, ime);
             stmt.setString(2, prezime);
